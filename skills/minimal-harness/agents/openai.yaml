@@ -1,0 +1,3 @@
+interface:
+  display_name: "Minimal Agent Harness"
+  short_description: "Bootstrap a project with an agent harness"
