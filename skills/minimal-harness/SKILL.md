@@ -22,7 +22,6 @@ Discover each item from the repo (manifests, configs, imports, existing scripts)
 - Package manager, test framework, type checker, linter
 - Exact dev server command
 - E2E command, if any
-- Task tracker: whether `bl` (backlogger) is available to hold work as tickets
 - Hard constraints: auth requirements, SQL rules, security rules, forbidden operations (the user is the only source)
 
 Unknown items become `TODO` placeholders. Done when every item is either filled or listed as a `TODO`.
@@ -46,13 +45,6 @@ Write it in the repository root, ≤150 lines. It is a router: when it outgrows 
 <One or two sentences: what this is and why it exists.>
 Stack: <language + version>, <framework>, <database>, <cache/queue>.
 
-## Starting a session
-Work lives in `bl` tickets: one committed `backlog.md` derived from `.tickets/`, so the tracker stays in the repo and never drifts from the code.
-- `bl available` — claimable tickets (open, deps satisfied)
-- `bl started` — tickets in progress
-- `bl show <id> --json` — one ticket in full
-- `bl help` — the full command surface
-
 ## Commands
 - Setup: `<package manager install command>`
 - Dev server: `<dev server command>`
@@ -62,13 +54,10 @@ Work lives in `bl` tickets: one committed `backlog.md` derived from `.tickets/`,
 <if E2E exists:>- E2E: `<e2e command>`</if>
 - **Full verification: `make check`**
 
-## Definition of Done
-A feature is done only when:
-- `make check` is green (including tests that existed before this session).
-- The feature's specific verification passes.
-- The ticket is closed with `bl done <id>`.
-
-NOT done: "code is written", "looks right", "unit tests pass", "works on my machine".
+## Validation
+- **Full verification: `make check`** runs the project's lint, type, and test commands, plus E2E when present.
+- Run the specific verification relevant to a change, such as a focused test or build command.
+- Treat unknown or unavailable validation commands as `TODO`s and keep `make check` red until they are resolved.
 
 ## Hard constraints (MUST / MUST NOT)
 <Only the project's real constraints, each with its reason. Examples:>
@@ -77,18 +66,6 @@ NOT done: "code is written", "looks right", "unit tests pass", "works on my mach
 3. MUST NOT: change `migrations/` or `infra/` without explicit human approval.
 4. MUST NOT: commit secrets; all values come from environment variables.
 
-## Work rules
-- **WIP=1.** Claim one ticket at a time: `bl start <id>`, and close it with `bl done <id>` before claiming another.
-- Stay inside the claimed ticket. Record any other problem with `bl add "<title>"` and continue.
-- Priority order: correctness → performance → style.
-
-## Escalate to human (stop and ask)
-- Changing database schema or migrations.
-- New external dependency or service.
-- Any decision affecting security or privacy.
-- Changing the public API.
-- Deleting anything that cannot be recovered.
-
 ## Details (read when needed)
 - `docs/api-patterns.md`: before adding any endpoint
 - `docs/db-rules.md`: before changing models or migrations
@@ -96,7 +73,7 @@ NOT done: "code is written", "looks right", "unit tests pass", "works on my mach
 - `docs/security.md`: when working with auth, payments, or personal data
 ```
 
-Keep only `Details` entries whose file exists or that you create now. Unknown commands become `TODO: fill in <command>` lines, resolved with the user before finishing. If the project does not track work with `bl`, point `Starting a session` at the tracker it actually uses instead.
+Keep only `Details` entries whose file exists or that you create now. Unknown commands become `TODO: fill in <command>` lines and keep validation red until resolved.
 
 Done when every template section is filled or marked `TODO`, and every file it names exists.
 
@@ -186,8 +163,8 @@ Reread only the two files and answer from them:
 
 1. What is this system and why does it exist? (`Project`)
 2. How do I run it? (`Commands`)
-3. How do I verify it? (`make check`)
+3. What validation commands are available? (`Commands`)
 4. What rules must never be broken? (`Hard constraints`)
-5. Where is the current work? (`Starting a session` → `bl started`)
+5. How do I validate a specific change? (`Validation`)
 
 Each unanswered question is a gap the agent will fill by guessing, and writing the answer once costs less. Done when all five are answered; report remaining `TODO`s to the user.
