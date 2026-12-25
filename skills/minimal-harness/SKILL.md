@@ -8,7 +8,7 @@ description: Use when a project lacks `AGENTS.md` or `make check`, or when asked
 Creates the two files every agent harness starts from, for a project with a working codebase.
 
 - **`AGENTS.md`**: the router agents read first. A router names where to look; deep detail lives in `docs/*.md` behind pointers.
-- **`Makefile`**: `make check` runs lint + types + tests (+ e2e) and returns one green/red verdict.
+- **`Makefile`**: always defines `make check`, runs the available validation commands, and returns one green/red verdict.
 
 Done when the cold start test (Step 4) passes.
 
@@ -55,7 +55,7 @@ Stack: <detected language + version and framework, followed by any detected data
 - **Full verification: `make check`**
 
 ## Validation
-- **Full verification: `make check`** runs the project's lint, type, and test commands, plus E2E when present.
+- **Full verification: `make check`** runs the project's available validation commands (for example, lint, type checks, tests, or E2E).
 - Run the specific verification relevant to a change, such as a focused test or build command.
 - List only validation commands that are available in the repository. If a command needed for `make check` cannot be determined, ask the user instead of putting a `TODO` in `AGENTS.md`.
 
@@ -81,17 +81,15 @@ Done when the template contains the facts detected in the repo, any required mis
 
 ## Step 3: Create `Makefile`
 
-Write it in the repository root. Every target runs the real command; a target that only echoes is a lie.
+Write it in the repository root. Every generated Makefile must define the same public `check` target and final success message so projects have a consistent verification entry point. `check` runs every validation command the repository supports. If the repository has no validation commands, `check` may only print `ALL CHECKS PASSED`.
 
 ### Grouping targets
 
 Split targets into two tiers:
 
 - **Public** — the targets a casual user or contributor needs day-to-day.
-  Minimum: `check`. Typically also: `dev`, `build`, `test`, `run`, `install`.
-- **Internal** — individual steps that a public target already calls (`lint`, `types`, `e2e`),
-  plus maintenance tools (`outdated`, `setup`). They exist and are callable,
-  but are hidden from the default help.
+  Minimum: `check`. Add other targets only when the repository has a corresponding command, such as `dev`, `build`, `test`, `run`, or `install`.
+- **Internal** — individual validation steps called by a public target, plus maintenance tools. Examples include `lint`, `types`, `e2e`, `outdated`, and `setup`. Define only the targets supported by the repository. They are callable but hidden from default help.
 
 `make help` shows only public targets, plus a pointer: `Run 'make help-all' for the full list.`
 `make help-all` shows both groups, clearly separated.
@@ -103,57 +101,37 @@ This keeps `make` friendly for first-time users while preserving full discoverab
 ### Template
 
 ```makefile
-.PHONY: help help-all setup dev test types lint check
-<if E2E exists:.PHONY: e2e</if>
+.PHONY: help help-all check <other targets defined in this Makefile>
 
 .DEFAULT_GOAL := help
 
 help:
 <TAB>@echo "Usage: make [target]"
 <TAB>@echo ""
-<TAB>@echo "  check   - run lint + types + test<if E2E exists:> + e2e</if>"
-<TAB>@echo "  dev     - start dev server"
-<TAB>@echo "  test    - run tests"
+<TAB>@echo "  check   - run available validation commands"
+<TAB>@echo "  <each available public target> - <short description>"
 <TAB>@echo ""
 <TAB>@echo "Run 'make help-all' for the full list, including internal targets."
 
 help-all:
 <TAB>@echo "Public targets:"
-<TAB>@echo "  check   - run lint + types + test<if E2E exists:> + e2e</if>"
-<TAB>@echo "  dev     - start dev server"
-<TAB>@echo "  test    - run tests"
+<TAB>@echo "  check   - run available validation commands"
+<TAB>@echo "  <each other available public target> - <short description>"
 <TAB>@echo ""
 <TAB>@echo "Internal targets (typically called via check):"
-<TAB>@echo "  lint    - run linter"
-<TAB>@echo "  types   - run type checker"<if E2E exists:>
-<TAB>@echo "  e2e     - run end-to-end tests"</if>
-<TAB>@echo "  setup   - <package manager> install"
+<TAB>@echo "  <each available internal target> - <short description>"
 
-setup:
-<TAB><package manager install command>
+<define targets only for commands available in the repository; examples include dev, test, lint, types, and e2e>
+<target>:
+<TAB><actual command>
 
-dev:
-<TAB><dev server command>
-
-test:
-<TAB><test command>
-
-types:
-<TAB><type check command>
-
-lint:
-<TAB><lint command>
-<if E2E exists:>
-e2e:
-<TAB><e2e test command>
-</if>
-check: lint types test <if E2E exists:e2e</if>
+check: <all available validation targets, or leave prerequisites empty when none exist>
 <TAB>@echo "ALL CHECKS PASSED"
 ```
 
-For every target whose command is unknown, emit a `TODO` comment and `exit 1` so `make check` stays red until filled. Example: `<TAB># TODO: fill in test command` plus `<TAB>@exit 1`.
+Only define validation targets for commands that exist in the repository. When a required validation command is known to be part of the project but its invocation is unknown, emit a `TODO` comment and `exit 1` so `make check` stays red until filled. Example: `<TAB># TODO: fill in test command` plus `<TAB>@exit 1`.
 
-Done when `make check` has run, and every red result is either fixed or traced to a `TODO`.
+Done when `make check` exists and has run, and every red result is either fixed or traced to a `TODO`.
 
 ---
 
