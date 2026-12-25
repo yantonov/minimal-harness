@@ -16,7 +16,7 @@ Done when the cold start test (Step 4) passes.
 
 ## Step 1: Gather project information
 
-Discover each item from the repo (manifests, configs, imports, existing scripts); ask the user only for what the repo does not show.
+Discover each item from the repo (manifests, configs, imports, existing scripts); ask the user only for what the repo does not show. Record only components and tools that the repository actually uses. Omit absent or undetected components; do not add `TODO` entries for things such as a database or cache that the project does not have.
 
 - Language and version, framework, database, cache/queue
 - Package manager, test framework, type checker, linter
@@ -24,7 +24,7 @@ Discover each item from the repo (manifests, configs, imports, existing scripts)
 - E2E command, if any
 - Hard constraints: auth requirements, SQL rules, security rules, forbidden operations (the user is the only source)
 
-Unknown items become `TODO` placeholders. Done when every item is either filled or listed as a `TODO`.
+If an important fact cannot be determined from the repo, ask the user when it is needed. Do not put unresolved `TODO` placeholders in `AGENTS.md`.
 
 ---
 
@@ -43,7 +43,7 @@ Write it in the repository root, ≤150 lines. It is a router: when it outgrows 
 
 ## Project
 <One or two sentences: what this is and why it exists.>
-Stack: <language + version>, <framework>, <database>, <cache/queue>.
+Stack: <detected language + version and framework, followed by any detected database, cache, or queue components>.
 
 ## Commands
 - Setup: `<package manager install command>`
@@ -57,7 +57,7 @@ Stack: <language + version>, <framework>, <database>, <cache/queue>.
 ## Validation
 - **Full verification: `make check`** runs the project's lint, type, and test commands, plus E2E when present.
 - Run the specific verification relevant to a change, such as a focused test or build command.
-- Treat unknown or unavailable validation commands as `TODO`s and keep `make check` red until they are resolved.
+- List only validation commands that are available in the repository. If a command needed for `make check` cannot be determined, ask the user instead of putting a `TODO` in `AGENTS.md`.
 
 ## Hard constraints (MUST / MUST NOT)
 <Only the project's real constraints, each with its reason. Examples:>
@@ -73,9 +73,9 @@ Stack: <language + version>, <framework>, <database>, <cache/queue>.
 - `docs/security.md`: when working with auth, payments, or personal data
 ```
 
-Keep only `Details` entries whose file exists or that you create now. Unknown commands become `TODO: fill in <command>` lines and keep validation red until resolved.
+Keep only `Details` entries whose file exists or that you create now. Omit unavailable optional commands and absent stack components. If a command required for `make check` cannot be determined from the repo, ask the user; do not leave a `TODO` in `AGENTS.md`.
 
-Done when every template section is filled or marked `TODO`, and every file it names exists.
+Done when the template contains the facts detected in the repo, any required missing information has been resolved with the user, and every file it names exists.
 
 ---
 
