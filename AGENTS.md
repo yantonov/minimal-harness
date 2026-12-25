@@ -1,7 +1,7 @@
 # AGENTS.md
 
 ## Project
-This repository contains agent skills, with the minimal-harness skill as its current entry. It exists to provide reusable instructions for bootstrapping a small project harness.
+This repository contains reusable agent skills.
 
 ## Commands
 - Setup: not applicable; this repository has no package manifest or install step.
@@ -13,7 +13,9 @@ This repository contains agent skills, with the minimal-harness skill as its cur
 - For a content change, review the changed Markdown and confirm referenced paths exist.
 
 ## Hard constraints (MUST / MUST NOT)
-- MUST keep the harness guidance concise and grounded in commands and files that exist in the repository, so agents do not guess at unavailable tooling.
+- MUST add `agents/openai.yaml` to every skill, with `interface.display_name` and `interface.short_description`, so Codex can show skill metadata.
+- MUST keep skill guidance grounded in commands and files that exist in the repository, so agents do not guess at unavailable tooling.
 
 ## Details (read when needed)
 - `src/minimal-harness/SKILL.md`: when applying the minimal harness to a project.
+- `src/export-findings/SKILL.md`: when exporting code findings as a Markdown report.

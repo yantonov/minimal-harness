@@ -1,0 +1,3 @@
+interface:
+  display_name: "Export Findings"
+  short_description: "Export findings with permanent code links"

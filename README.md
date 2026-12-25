@@ -5,5 +5,4 @@ This repository contains a collection of agent skills.
 ## Table of contents
 
 - [Minimal Harness](src/minimal-harness/SKILL.md) — bootstrap a minimal agent harness for a project.
-
-The repository currently contains this single skill.
+- [Export Findings](src/export-findings/SKILL.md) — export code findings as a Markdown report with commit-pinned links.
