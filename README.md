@@ -1,8 +1,9 @@
-# Minimal harness skill
+# Skills
 
-An agent skill that bootstraps a minimal agent harness for a project:
+This repository contains a collection of agent skills.
 
-- `AGENTS.md`: the router agents read first.
-- `Makefile`: always defines `make check`, running available validation commands or reporting `ALL CHECKS PASSED` when none exist.
+## Table of contents
 
-Based on the [Harness methodology](https://github.com/justxor/Harness_ru).
+- [Minimal Harness](src/minimal-harness/SKILL.md) — bootstrap a minimal agent harness for a project.
+
+The repository currently contains this single skill.
