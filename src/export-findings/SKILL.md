@@ -37,3 +37,4 @@ Export findings in a Markdown file that readers can use after the checkout moves
 - Check that the Markdown structure and table-of-contents anchors match.
 - Check that every linked path and line range corresponds to the selected commit.
 - Check that the report filename contains only ASCII characters and no spaces.
+- After saving the report, tell the user its full file path.
