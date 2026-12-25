@@ -91,7 +91,7 @@ Split targets into two tiers:
   Minimum: `check`. Add other targets only when the repository has a corresponding command, such as `dev`, `build`, `test`, `run`, or `install`.
 - **Internal** — individual validation steps called by a public target, plus maintenance tools. Examples include `lint`, `types`, `e2e`, `outdated`, and `setup`. Define only the targets supported by the repository. They are callable but hidden from default help.
 
-`make help` shows only public targets, plus a pointer: `Run 'make help-all' for the full list.`
+`make help` shows only public targets, plus a pointer: `Run 'make help-all' for the full list.` The `check` target description is always `Full verification`, regardless of the validations the target runs.
 `make help-all` shows both groups, clearly separated.
 
 Use plain `@echo` lines for `help` and `help-all`. Do not use `grep`+`##` (self-documenting comments): it requires every target to carry a `##` comment, is fragile, and produces inconsistent output formatting.
@@ -108,14 +108,14 @@ This keeps `make` friendly for first-time users while preserving full discoverab
 help:
 <TAB>@echo "Usage: make [target]"
 <TAB>@echo ""
-<TAB>@echo "  check   - run available validation commands"
+<TAB>@echo "  check   - Full verification"
 <TAB>@echo "  <each available public target> - <short description>"
 <TAB>@echo ""
 <TAB>@echo "Run 'make help-all' for the full list, including internal targets."
 
 help-all:
 <TAB>@echo "Public targets:"
-<TAB>@echo "  check   - run available validation commands"
+<TAB>@echo "  check   - Full verification"
 <TAB>@echo "  <each other available public target> - <short description>"
 <TAB>@echo ""
 <TAB>@echo "Internal targets (typically called via check):"
