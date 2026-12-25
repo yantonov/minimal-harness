@@ -25,7 +25,7 @@ Export findings in a Markdown file that readers can use after the checkout moves
 
 ## 3. Write the report
 
-- Create a `.md` report in the current project unless the user specifies another destination.
+- Create the `.md` report in `~/Downloads` unless the user specifies another destination.
 - Make the filename from the conversation topic: use lowercase ASCII letters and digits, separate words with hyphens, remove punctuation, and use `.md`. Keep it short and descriptive. If the topic is unclear, use `findings.md`.
 - Start with a title and a table of contents linking to each finding heading. Keep the report readable when there is only one finding.
 - Give each finding a concise heading, a short description of the observed behavior and impact, and a permanent link to the relevant code. Include a short excerpt only when it helps explain the finding.
